@@ -1,0 +1,22 @@
+# ============================================================
+# .bash_profile - environment controller
+# ============================================================
+
+HOSTNAME=$(hostname -s)
+
+# Jaci environment (login nodes ian* and possibly jaci*)
+if [[ $HOSTNAME == ian* ]] || [[ $HOSTNAME == jaci* ]]; then
+  export JACI_ENV=1
+  [[ -f "$HOME/.profile.jaci" ]] && . "$HOME/.profile.jaci"
+  [[ -f "$HOME/.bashrc.jaci"  ]] && . "$HOME/.bashrc.jaci"
+else
+  # Non-Jaci environments: attempt to load legacy configs if present.
+  # You can later point these to the right files for the corporate environment.
+  export JACI_ENV=0
+  for f in "$HOME/.profile.legacy" "$HOME/.profile.legacy."*; do
+    [[ -f "$f" ]] && . "$f" && break
+  done
+  for f in "$HOME/.bashrc.legacy" "$HOME/.bashrc.legacy."*; do
+    [[ -f "$f" ]] && . "$f" && break
+  done
+fi
